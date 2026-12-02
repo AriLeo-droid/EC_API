@@ -17,6 +17,8 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from scipy.stats import gaussian_kde
 import streamlit as st
+from matplotlib.patches import Patch
+from matplotlib.lines import Line2D
 
 # ==============================================================================
 # CONFIGURACION Y PALETA DEL CURSO
