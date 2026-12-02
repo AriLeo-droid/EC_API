@@ -272,26 +272,52 @@ def graficar_distribucion(df):
     plt.tight_layout()
     return fig      
 
-def graficar_comparacion(df):
-    legend_elements = [
-    Patch(facecolor=COLOR_CONTEXTO,
-          label='Mes regular'),
 
-    Patch(facecolor=COLOR_DESTACADO,
-          label=f'Máximo promedio ({mes_max})')
-    ]
-    """Grafica 2: Comparacion de volumen medio semanal por mes del ano (12 grupos)"""
+def graficar_comparacion(df):
+    """Grafica 2: Comparacion de volumen medio semanal por mes del ano"""
+
     fig, ax = plt.subplots(figsize=(9, 5))
 
-    orden_meses = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic']
-    vol_mes = df.groupby('mes_nombre')['volumen_millones'].mean().reindex(orden_meses)
+    orden_meses = [
+        'Ene', 'Feb', 'Mar', 'Abr',
+        'May', 'Jun', 'Jul', 'Ago',
+        'Sep', 'Oct', 'Nov', 'Dic'
+    ]
+
+    vol_mes = (
+        df.groupby('mes_nombre')['volumen_millones']
+        .mean()
+        .reindex(orden_meses)
+    )
 
     mes_max = vol_mes.idxmax()
     val_max = vol_mes.max()
 
-    colores = [COLOR_DESTACADO if m == mes_max else COLOR_CONTEXTO for m in orden_meses]
+    colores = [
+        COLOR_DESTACADO if m == mes_max
+        else COLOR_CONTEXTO
+        for m in orden_meses
+    ]
 
-    barras = ax.bar(orden_meses, vol_mes, color=colores, width=0.65, edgecolor='none')
+    legend_elements = [
+        Patch(
+            facecolor=COLOR_CONTEXTO,
+            label='Mes regular'
+        ),
+
+        Patch(
+            facecolor=COLOR_DESTACADO,
+            label=f'Máximo promedio ({mes_max})'
+        )
+    ]
+
+    barras = ax.bar(
+        orden_meses,
+        vol_mes,
+        color=colores,
+        width=0.65,
+        edgecolor='none'
+    )
 
     # Anotaciones con valores directos
     for barra in barras:
@@ -324,6 +350,8 @@ def graficar_comparacion(df):
     return fig
 
 def graficar_relacion(df):
+    x = df['rango_semanal']
+    y = df['volumen_millones']
     legend_elements = [
     Line2D(
         [0], [0],
@@ -344,9 +372,6 @@ def graficar_relacion(df):
     ]
     """Grafica 3: Relacion entre rango de precios semanal y volumen operado"""
     fig, ax = plt.subplots(figsize=(9.2, 5.5))
-
-    x = df['rango_semanal']
-    y = df['volumen_millones']
 
     # Puntos de contexto con transparencia
     ax.scatter(x, y, color=COLOR_CONTEXTO, alpha=0.65, edgecolors='none', s=45, label='Semana individual')
