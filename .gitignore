@@ -1,4 +1,4 @@
-.streamlit/**
+.streamlit/secrets.toml
 * 
 !API_SECRETS.py
 !respuesta.json
