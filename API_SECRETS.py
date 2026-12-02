@@ -210,6 +210,28 @@ def procesar_y_limpiar_datos(datos):
 # ==============================================================================
 
 def graficar_distribucion(df):
+    legend_elements = [
+    Patch(facecolor=COLOR_CONTEXTO,
+          edgecolor='white',
+          label='Distribución observada'),
+
+    Line2D([0], [0],
+           color=COLOR_DESTACADO,
+           lw=2.2,
+           label='Densidad estimada (KDE)'),
+
+    Line2D([0], [0],
+           color=COLOR_DESTACADO,
+           linestyle='--',
+           lw=1.8,
+           label='Mediana'),
+
+    Line2D([0], [0],
+           color='#0072B2',
+           linestyle=':',
+           lw=1.5,
+           label='Percentiles 5 y 95')
+    ]
     """Grafica 1: Distribucion del rendimiento semanal porcentual"""
     fig, ax = plt.subplots(figsize=(9.2, 5.5))
     
@@ -236,7 +258,12 @@ def graficar_distribucion(df):
     ax.set_xlabel('Rendimiento semanal porcentual ((Cierre - Apertura) / Apertura) (%)', fontsize=10, labelpad=8)
     ax.set_ylabel('Densidad de probabilidad (Frecuencia relativa)', fontsize=10, labelpad=8)
     ax.grid(axis='y', linestyle=':', alpha=0.6)
-    ax.legend(frameon=True, facecolor='white', edgecolor='none')
+    ax.legend(handles=legend_elements,
+        title='Elementos de la gráfica',
+        frameon=True,
+        facecolor='white',
+        edgecolor='lightgray',
+        loc='upper left')
     
     plt.tight_layout()
     # REGLA OBLIGATORIA DEL CURSO: savefig estrictamente antes de show
@@ -244,6 +271,13 @@ def graficar_distribucion(df):
     return fig      
 
 def graficar_comparacion(df):
+    legend_elements = [
+    Patch(facecolor=COLOR_CONTEXTO,
+          label='Mes regular'),
+
+    Patch(facecolor=COLOR_DESTACADO,
+          label=f'Máximo promedio ({mes_max})')
+    ]
     """Grafica 2: Comparacion de volumen medio semanal por mes del ano (12 grupos)"""
     fig, ax = plt.subplots(figsize=(9, 5))
 
@@ -273,6 +307,14 @@ def graficar_comparacion(df):
     ax.set_ylabel('Volumen promedio semanal operado (Millones de acciones)', fontsize=10, labelpad=8)
     ax.set_ylim(0, val_max * 1.18)
     ax.grid(axis='y', linestyle=':', alpha=0.6)
+    ax.legend(
+    handles=legend_elements,
+        title='Interpretación',
+        frameon=True,
+        facecolor='white',
+        edgecolor='lightgray',
+        loc='upper right'
+        )
 
     plt.tight_layout()
     # REGLA OBLIGATORIA DEL CURSO: savefig estrictamente antes de show
@@ -280,6 +322,24 @@ def graficar_comparacion(df):
     return fig
 
 def graficar_relacion(df):
+    legend_elements = [
+    Line2D(
+        [0], [0],
+        marker='o',
+        color='w',
+        markerfacecolor=COLOR_CONTEXTO,
+        markersize=8,
+        alpha=0.65,
+        label='Semanas observadas'
+    ),
+
+    Line2D(
+        [0], [0],
+        color=COLOR_DESTACADO,
+        lw=2.5,
+        label='Tendencia lineal'
+    )
+    ]
     """Grafica 3: Relacion entre rango de precios semanal y volumen operado"""
     fig, ax = plt.subplots(figsize=(9.2, 5.5))
 
@@ -301,7 +361,14 @@ def graficar_relacion(df):
     ax.set_xlabel('Rango de precios semanal (Maximo - Minimo) (USD)', fontsize=10, labelpad=8)
     ax.set_ylabel('Volumen semanal negociado (Millones de acciones)', fontsize=10, labelpad=8)
     ax.grid(True, linestyle=':', alpha=0.6)
-    ax.legend(frameon=True, facecolor='white', edgecolor='none')
+    ax.legend(
+        handles=legend_elements,
+        title='Elementos de la gráfica',
+        frameon=True,
+        facecolor='white',
+        edgecolor='lightgray',
+        loc='upper left'
+    )
 
     plt.tight_layout()
     # REGLA OBLIGATORIA DEL CURSO: savefig estrictamente antes de show
@@ -309,6 +376,28 @@ def graficar_relacion(df):
     return fig
 
 def graficar_evolucion(df):
+    legend_elements = [
+        Line2D(
+            [0], [0],
+            color=COLOR_CONTEXTO,
+            lw=1.5,
+            label='Precio de cierre semanal'
+        ),
+
+        Line2D(
+            [0], [0],
+            color=COLOR_DESTACADO,
+            lw=2.4,
+            label='Media móvil 30 semanas'
+        ),
+
+        Patch(
+            facecolor=COLOR_CONTEXTO,
+            alpha=0.15,
+            label='Área histórica acumulada'
+        )
+    ]
+
     """Grafica 4: Evolucion temporal del precio de cierre semanal y SMA 30"""
     fig, ax = plt.subplots(figsize=(10, 5.5))
 
@@ -326,7 +415,14 @@ def graficar_evolucion(df):
     ax.set_xlabel('Fecha de cierre semanal (Ano)', fontsize=10, labelpad=8)
     ax.set_ylabel('Precio de cotizacion semanal (USD)', fontsize=10, labelpad=8)
     ax.grid(True, linestyle=':', alpha=0.6)
-    ax.legend(frameon=True, facecolor='white', edgecolor='none', loc='upper left')
+    ax.legend(
+        handles=legend_elements,
+        title='Elementos de la gráfica',
+        frameon=True,
+        facecolor='white',
+        edgecolor='lightgray',
+        loc='upper left'
+    )
 
     plt.tight_layout()
     # REGLA OBLIGATORIA DEL CURSO: savefig estrictamente antes de show

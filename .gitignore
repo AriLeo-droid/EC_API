@@ -1,4 +1,7 @@
 .streamlit/secrets.toml
+.venv
+__pycache__/
+*.csv
 !API_SECRETS.py
 !respuesta.json
 !.gitignore
