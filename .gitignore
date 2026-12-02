@@ -1,0 +1,5 @@
+.streamlit/**
+* 
+!API_SECRETS.py
+!respuesta.json
+!.gitignore
