@@ -3,3 +3,4 @@
 !respuesta.json
 !.gitignore
 !.streamlit/secrets.toml.ejemplo
+!requirements.txt
